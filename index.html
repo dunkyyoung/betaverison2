@@ -1,0 +1,2210 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0f0f12;
+            --bg-secondary: #1a1a1f;
+            --bg-card: #1e1e24;
+            --bg-hover: #25252d;
+            --text-primary: #ffffff;
+            --text-secondary: #8a8a9c;
+            --text-accent: #6464ff;
+            --border: #2d2d35;
+            --success: #00c896;
+            --warning: #ffb74d;
+            --danger: #ff5c5c;
+            --info: #64b5f6;
+            --gradient-primary: linear-gradient(135deg, #6464ff, #9d64ff);
+            --gradient-success: linear-gradient(135deg, #00c896, #00e5ff);
+            --gradient-warning: linear-gradient(135deg, #ffb74d, #ff8a65);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Основной контейнер */
+        .app-container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 32px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+            padding: 0 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Навигация */
+        .nav-menu {
+            list-style: none;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border);
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            padding: 4px 10px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Основной контент */
+        .main-content {
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        /* Шапка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .add-btn {
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* KPI Секция */
+        .kpi-section {
+            margin-bottom: 40px;
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .kpi-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--text-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-title i {
+            font-size: 20px;
+            color: var(--text-accent);
+        }
+
+        .kpi-title h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value.positive {
+            color: var(--success);
+        }
+
+        .kpi-value.negative {
+            color: var(--danger);
+        }
+
+        .kpi-value.neutral {
+            color: var(--text-accent);
+        }
+
+        .kpi-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Календарь с прокруткой */
+        .calendar-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .calendar-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .calendar-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-nav-btn:hover {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            transform: scale(1.1);
+        }
+
+        .calendar-today-btn {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-today-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--text-accent);
+        }
+
+        .calendar-container {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .calendar-container::-webkit-scrollbar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+        }
+
+        .calendar-container::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(50px, 1fr));
+            gap: 6px;
+            min-width: 350px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            padding: 12px 0;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            z-index: 1;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            position: relative;
+            min-width: 40px;
+            min-height: 40px;
+        }
+
+        .calendar-day:hover {
+            background: var(--bg-hover);
+            transform: translateY(-2px);
+        }
+
+        .calendar-day.today {
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.4;
+        }
+
+        .calendar-day.has-tasks {
+            border-color: var(--text-accent);
+        }
+
+        .calendar-day.has-tasks::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 8px;
+            height: 8px;
+            background: var(--text-accent);
+            border-radius: 50%;
+        }
+
+        .calendar-day.many-tasks::after {
+            width: 10px;
+            height: 10px;
+            background: var(--danger);
+        }
+
+        .day-number {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .day-tasks {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(0);}
+            40% {transform: translateX(-10px);}
+            60% {transform: translateX(-5px);}
+        }
+
+        /* Модальное окно задач дня */
+        .day-tasks-modal {
+            max-width: 600px;
+            max-height: 80vh;
+        }
+
+        .day-tasks-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .day-task-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .day-task-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--text-accent);
+            transform: translateX(5px);
+        }
+
+        .day-task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .day-task-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .day-task-priority {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .day-task-priority.high {
+            background: rgba(255, 92, 92, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 92, 92, 0.2);
+        }
+
+        .day-task-priority.medium {
+            background: rgba(255, 183, 77, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 183, 77, 0.2);
+        }
+
+        .day-task-priority.low {
+            background: rgba(0, 200, 150, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(0, 200, 150, 0.2);
+        }
+
+        .day-task-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .day-task-subject {
+            color: var(--text-accent);
+        }
+
+        .day-task-deadline {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .day-task-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .tasks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+            
+            .calendar-grid {
+                gap: 4px;
+                min-width: 320px;
+            }
+            
+            .calendar-day {
+                padding: 6px;
+                min-width: 35px;
+                min-height: 35px;
+            }
+            
+            .day-number {
+                font-size: 14px;
+            }
+            
+            .day-tasks-modal {
+                width: 95%;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-day-header {
+                padding: 8px 0;
+                font-size: 11px;
+            }
+        }
+
+        /* Прогресс бар */
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-secondary);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .notification.info {
+            border-left: 4px solid var(--info);
+        }
+
+        /* Карточки задач */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .task-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--text-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        }
+
+        .task-card.high::before {
+            background: var(--danger);
+        }
+
+        .task-card.medium::before {
+            background: var(--warning);
+        }
+
+        .task-card.low::before {
+            background: var(--success);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .task-priority {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .high .task-priority {
+            background: rgba(255, 92, 92, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 92, 92, 0.2);
+        }
+
+        .medium .task-priority {
+            background: rgba(255, 183, 77, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(255, 183, 77, 0.2);
+        }
+
+        .low .task-priority {
+            background: rgba(0, 200, 150, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(0, 200, 150, 0.2);
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .subject-badge {
+            padding: 6px 12px;
+            background: rgba(100, 100, 255, 0.1);
+            color: var(--text-accent);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+        }
+
+        .effort-badge {
+            padding: 6px 12px;
+            background: rgba(100, 181, 246, 0.1);
+            color: var(--info);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            border: 1px solid rgba(100, 181, 246, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .task-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .deadline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .deadline-soon {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .deadline-normal {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .deadline-far {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .action-btn.complete:hover {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Модальные окна */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 18, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--border);
+            animation: modalSlide 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--bg-hover);
+            color: var(--danger);
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--text-accent);
+            background: var(--bg-hover);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Мини-календарь */
+        .mini-calendar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .mini-calendar:hover {
+            background: var(--bg-hover);
+            border-color: var(--text-accent);
+        }
+
+        .mini-calendar-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .mini-calendar-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .mini-calendar-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Фильтры */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Модальное окно входа -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добро пожаловать в StudyFlow Pro</h2>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" value="student@studyflow.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <input type="password" class="form-input" id="loginPassword" value="study123" required>
+                </div>
+                <button type="submit" class="btn-primary">Войти</button>
+                <button type="button" class="btn-primary" onclick="handleDemoLogin()" style="margin-top: 12px; background: var(--bg-secondary); color: var(--text-primary);">
+                    Демо вход
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно задачи -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Новая задача</h2>
+                <button class="close-modal" onclick="closeModal('taskModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="taskForm" onsubmit="handleTaskSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Название задачи</label>
+                    <input type="text" class="form-input" id="taskTitle" placeholder="Что нужно сделать?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Предмет</label>
+                    <select class="form-input" id="taskSubject" required>
+                        <option value="Математика">Математика</option>
+                        <option value="Физика">Физика</option>
+                        <option value="Программирование">Программирование</option>
+                        <option value="Английский">Английский</option>
+                        <option value="История">История</option>
+                        <option value="Дипломная работа">Дипломная работа</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Приоритет</label>
+                    <select class="form-input" id="taskPriority" required>
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Трудоёмкость (часы)</label>
+                    <input type="number" class="form-input" id="taskEffort" min="1" max="100" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Дедлайн</label>
+                    <input type="date" class="form-input" id="taskDeadline" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <textarea class="form-input" id="taskDescription" rows="3" placeholder="Подробное описание задачи..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" id="taskSubmitBtn">Добавить задачу</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно задач дня -->
+    <div class="modal-overlay" id="dayTasksModal">
+        <div class="modal-content day-tasks-modal">
+            <div class="modal-header">
+                <h2 id="dayTasksTitle">Задачи на день</h2>
+                <button class="close-modal" onclick="closeModal('dayTasksModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="dayTasksContent">
+                <!-- Динамически заполняется -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notification" id="notification" style="display: none;">
+        <i class="fas fa-info-circle"></i>
+        <div>
+            <strong id="notification-title">Уведомление</strong>
+            <div id="notification-message">Сообщение</div>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Боковая панель -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>StudyFlow</h1>
+                    <span>Pro Edition</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showAllTasks()">
+                        <i class="fas fa-tasks"></i>
+                        <span>Все задачи</span>
+                        <span class="nav-badge" id="all-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="filterTasks('high')">
+                        <i class="fas fa-fire"></i>
+                        <span>Срочные</span>
+                        <span class="nav-badge" id="high-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="filterTasks('medium')">
+                        <i class="fas fa-clock"></i>
+                        <span>В работе</span>
+                        <span class="nav-badge" id="medium-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="filterTasks('low')">
+                        <i class="fas fa-check"></i>
+                        <span>Запланировано</span>
+                        <span class="nav-badge" id="low-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showCompletedTasks()">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>Выполнено</span>
+                        <span class="nav-badge" id="completed-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showKPI()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>KPI и Аналитика</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="toggleCalendar()">
+                        <i class="fas fa-calendar"></i>
+                        <span>Календарь</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Выйти</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Шапка -->
+            <div class="header">
+                <div class="page-title">
+                    <h1>Учебный Дашборд</h1>
+                    <p id="welcome-text">Загрузка...</p>
+                </div>
+                <div class="user-actions">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <button class="add-btn" onclick="openAddTaskModal()">
+                        <i class="fas fa-plus"></i>
+                        Новая задача
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Секция -->
+            <div class="kpi-section">
+                <div class="kpi-header">
+                    <h2>Ключевые показатели эффективности (KPI)</h2>
+                    <button class="filter-btn" onclick="updateKPI()">
+                        <i class="fas fa-sync-alt"></i> Обновить
+                    </button>
+                </div>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">
+                            <i class="fas fa-percentage"></i>
+                            <h3>Общий прогресс</h3>
+                        </div>
+                        <div class="kpi-value" id="kpi-progress">0%</div>
+                        <div class="kpi-description">Процент выполненных задач от общего количества</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="kpi-progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">
+                            <i class="fas fa-clock"></i>
+                            <h3>Выполнено в срок</h3>
+                        </div>
+                        <div class="kpi-value" id="kpi-ontime">0%</div>
+                        <div class="kpi-description">Процент задач, выполненных до дедлайна</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="kpi-ontime-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Среднее время сдачи</h3>
+                        </div>
+                        <div class="kpi-value" id="kpi-avg-time">0 дней</div>
+                        <div class="kpi-description">Среднее время выполнения задачи относительно дедлайна</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3>Распределение нагрузки</h3>
+                        </div>
+                        <div class="kpi-value" id="kpi-workload">Сбалансировано</div>
+                        <div class="kpi-description">Оптимальность распределения задач по времени</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мини-календарь для быстрого доступа -->
+            <div class="mini-calendar" onclick="toggleCalendar()">
+                <div class="mini-calendar-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="mini-calendar-info">
+                    <h4>Открыть календарь</h4>
+                    <p id="calendar-summary">Нажмите для просмотра дедлайнов и задач</p>
+                </div>
+            </div>
+
+            <!-- Календарь с прокруткой -->
+            <div class="calendar-section" id="calendarSection" style="display: none;">
+                <div class="calendar-header">
+                    <h2 id="calendar-month">Календарь</h2>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" onclick="prevMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="calendar-today-btn" onclick="goToToday()">
+                            Сегодня
+                        </button>
+                        <button class="calendar-nav-btn" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="calendar-container" id="calendarContainer">
+                    <div class="calendar-grid" id="calendar">
+                        <!-- Динамически генерируется -->
+                    </div>
+                    <div class="scroll-hint">
+                        <i class="fas fa-arrows-alt-h"></i> Прокрутите для просмотра
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="showAllTasks()">Все задачи</button>
+                <button class="filter-btn" onclick="filterTasks('high')">Срочные</button>
+                <button class="filter-btn" onclick="filterTasks('medium')">В работе</button>
+                <button class="filter-btn" onclick="filterTasks('low')">Запланировано</button>
+                <button class="filter-btn" onclick="showCompletedTasks()">Выполненные</button>
+                <button class="filter-btn" onclick="toggleCalendar()">Календарь</button>
+                <button class="filter-btn" onclick="showKPI()">
+                    <i class="fas fa-chart-line"></i> KPI
+                </button>
+            </div>
+
+            <!-- Задачи -->
+            <div class="tasks-grid" id="tasksContainer">
+                <!-- Загрузятся динамически -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let allTasks = [];
+        let currentFilter = 'all';
+        let currentUser = null;
+        let editingTaskId = null;
+        let currentCalendarMonth = new Date().getMonth();
+        let currentCalendarYear = new Date().getFullYear();
+
+        // Аутентификация
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                currentUser = {
+                    username: 'Александр',
+                    email: email,
+                    group: 'ИТ-41'
+                };
+                
+                localStorage.setItem('studyflow_user', JSON.stringify(currentUser));
+                closeModal('loginModal');
+                initApp();
+                showNotification('Вход выполнен успешно', 'success');
+            }
+        }
+
+        function handleDemoLogin() {
+            document.getElementById('loginEmail').value = 'demo@studyflow.com';
+            document.getElementById('loginPassword').value = 'demo123';
+            handleLogin(new Event('submit'));
+        }
+
+        function logout() {
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                localStorage.removeItem('studyflow_user');
+                currentUser = null;
+                document.getElementById('loginModal').style.display = 'flex';
+                document.getElementById('appContainer').style.display = 'none';
+                showNotification('Вы вышли из системы', 'info');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Инициализация приложения
+        function initApp() {
+            document.getElementById('appContainer').style.display = 'grid';
+            updateUserInterface();
+            loadTasks();
+            updateCalendarSummary();
+            
+            showNotification('Добро пожаловать в StudyFlow Pro!', 'info');
+        }
+
+        function updateUserInterface() {
+            if (currentUser) {
+                document.getElementById('welcome-text').textContent = 
+                    `Добро пожаловать, ${currentUser.username}! Группа: ${currentUser.group}`;
+                document.getElementById('user-avatar').textContent = 
+                    currentUser.username.charAt(0).toUpperCase();
+            }
+        }
+
+        // Управление данными
+        function loadTasks() {
+            const savedTasks = localStorage.getItem('studyflow_tasks');
+            
+            if (savedTasks) {
+                allTasks = JSON.parse(savedTasks);
+            } else {
+                const now = new Date();
+                allTasks = [
+                    {
+                        id: 1,
+                        title: "Подготовить презентацию по проекту",
+                        subject: "Дипломная работа",
+                        priority: "high",
+                        effort: 4,
+                        deadline: new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        description: "Создать 15 слайдов с графиками и диаграммами",
+                        status: "in_progress",
+                        createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: null
+                    },
+                    {
+                        id: 2,
+                        title: "Решить задачи по математике",
+                        subject: "Математика",
+                        priority: "medium",
+                        effort: 3,
+                        deadline: new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        description: "Главы 5-6: интегралы и дифференциальные уравнения",
+                        status: "todo",
+                        createdAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: null
+                    },
+                    {
+                        id: 3,
+                        title: "Написать эссе по философии",
+                        subject: "Философия",
+                        priority: "low",
+                        effort: 6,
+                        deadline: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        description: "Эссе на тему 'Этика искусственного интеллекта', 3000 слов",
+                        status: "completed",
+                        createdAt: new Date(now.getTime() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                saveTasks();
+            }
+            
+            renderTasks(allTasks);
+            updateKPI();
+            updateBadges();
+            updateCalendarSummary();
+        }
+
+        function saveTasks() {
+            localStorage.setItem('studyflow_tasks', JSON.stringify(allTasks));
+        }
+
+        // KPI Расчет
+        function calculateKPI() {
+            const totalTasks = allTasks.length;
+            const completedTasks = allTasks.filter(t => t.status === 'completed');
+            const completedCount = completedTasks.length;
+            
+            const progress = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
+            
+            let onTimeCount = 0;
+            completedTasks.forEach(task => {
+                if (task.deadline && task.completedAt) {
+                    const deadline = new Date(task.deadline);
+                    const completedAt = new Date(task.completedAt);
+                    if (completedAt <= deadline) {
+                        onTimeCount++;
+                    }
+                }
+            });
+            const onTime = completedCount > 0 ? Math.round((onTimeCount / completedCount) * 100) : 0;
+            
+            let totalTimeDiff = 0;
+            let tasksWithTimeData = 0;
+            
+            completedTasks.forEach(task => {
+                if (task.deadline && task.completedAt) {
+                    const deadline = new Date(task.deadline);
+                    const completedAt = new Date(task.completedAt);
+                    const diffDays = Math.round((completedAt - deadline) / (1000 * 60 * 60 * 24));
+                    totalTimeDiff += diffDays;
+                    tasksWithTimeData++;
+                }
+            });
+            
+            const avgTime = tasksWithTimeData > 0 ? Math.round(totalTimeDiff / tasksWithTimeData) : 0;
+            
+            const today = new Date();
+            const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+            const tasksThisWeek = allTasks.filter(task => {
+                if (!task.deadline) return false;
+                const deadline = new Date(task.deadline);
+                return deadline >= today && deadline <= nextWeek && task.status !== 'completed';
+            });
+            
+            const totalEffortThisWeek = tasksThisWeek.reduce((sum, task) => sum + task.effort, 0);
+            let workloadStatus = 'Сбалансировано';
+            
+            if (totalEffortThisWeek > 40) {
+                workloadStatus = 'Перегрузка';
+            } else if (totalEffortThisWeek > 20) {
+                workloadStatus = 'Высокая';
+            } else if (totalEffortThisWeek > 10) {
+                workloadStatus = 'Умеренная';
+            } else {
+                workloadStatus = 'Низкая';
+            }
+            
+            let recommendation = '';
+            if (progress < 50) {
+                recommendation = 'Рекомендую сосредоточиться на выполнении отстающих задач.';
+            } else if (onTime < 70) {
+                recommendation = 'Старайтесь лучше планировать время для своевременной сдачи задач.';
+            } else if (avgTime > 1) {
+                recommendation = 'Начинайте выполнение задач раньше, чтобы сдавать их без опозданий.';
+            } else {
+                recommendation = 'Отличные результаты! Продолжайте в том же духе!';
+            }
+            
+            return {
+                progress,
+                onTime,
+                avgTime,
+                workloadStatus,
+                recommendation
+            };
+        }
+
+        function updateKPI() {
+            const kpi = calculateKPI();
+            
+            document.getElementById('kpi-progress').textContent = `${kpi.progress}%`;
+            document.getElementById('kpi-progress-bar').style.width = `${kpi.progress}%`;
+            
+            document.getElementById('kpi-ontime').textContent = `${kpi.onTime}%`;
+            document.getElementById('kpi-ontime-bar').style.width = `${kpi.onTime}%`;
+            
+            document.getElementById('kpi-avg-time').textContent = `${kpi.avgTime > 0 ? '+' : ''}${kpi.avgTime} дней`;
+            document.getElementById('kpi-avg-time').className = `kpi-value ${kpi.avgTime > 0 ? 'negative' : kpi.avgTime < 0 ? 'positive' : 'neutral'}`;
+            
+            document.getElementById('kpi-workload').textContent = kpi.workloadStatus;
+        }
+
+        function showKPI() {
+            document.querySelector('.kpi-section').scrollIntoView({ behavior: 'smooth' });
+            updateKPI();
+        }
+
+        // Календарь с интерактивными днями
+        function toggleCalendar() {
+            const calendarSection = document.getElementById('calendarSection');
+            calendarSection.style.display = calendarSection.style.display === 'none' ? 'block' : 'none';
+            if (calendarSection.style.display === 'block') {
+                generateCalendar();
+            }
+        }
+
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            if (!calendar) return;
+            
+            const monthNames = [
+                'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+            ];
+            
+            const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            
+            document.getElementById('calendar-month').textContent = 
+                `${monthNames[currentCalendarMonth]} ${currentCalendarYear}`;
+            
+            calendar.innerHTML = '';
+            
+            // Заголовки дней недели
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+            
+            // Первый день месяца
+            const firstDay = new Date(currentCalendarYear, currentCalendarMonth, 1);
+            const lastDay = new Date(currentCalendarYear, currentCalendarMonth + 1, 0);
+            
+            // День недели первого дня (0-6, где 0 - воскресенье)
+            let firstDayIndex = firstDay.getDay();
+            if (firstDayIndex === 0) firstDayIndex = 6;
+            else firstDayIndex--;
+            
+            // Пустые ячейки перед первым днем
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day other-month';
+                calendar.appendChild(emptyDay);
+            }
+            
+            // Дни месяца
+            const today = new Date();
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                // Проверяем, сегодня ли это
+                if (day === today.getDate() && 
+                    currentCalendarMonth === today.getMonth() && 
+                    currentCalendarYear === today.getFullYear()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Проверяем, есть ли задачи на этот день
+                const dateStr = `${currentCalendarYear}-${String(currentCalendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const tasksForDay = allTasks.filter(task => task.deadline === dateStr);
+                
+                if (tasksForDay.length > 0) {
+                    dayElement.classList.add('has-tasks');
+                    if (tasksForDay.length > 3) {
+                        dayElement.classList.add('many-tasks');
+                    }
+                }
+                
+                dayElement.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    ${tasksForDay.length > 0 ? `<div class="day-tasks">${tasksForDay.length}</div>` : ''}
+                `;
+                
+                // При клике на день показываем задачи этого дня
+                dayElement.onclick = () => showDayTasks(dateStr, tasksForDay);
+                calendar.appendChild(dayElement);
+            }
+            
+            // Автоматически прокручиваем к сегодняшнему дню
+            setTimeout(() => {
+                const calendarContainer = document.getElementById('calendarContainer');
+                const todayElement = document.querySelector('.calendar-day.today');
+                if (todayElement && calendarContainer) {
+                    const offset = todayElement.offsetLeft - calendarContainer.offsetWidth / 2 + todayElement.offsetWidth / 2;
+                    calendarContainer.scrollLeft = offset;
+                }
+            }, 100);
+        }
+
+        // Показ задач дня в модальном окне
+        function showDayTasks(dateStr, tasksForDay) {
+            const date = new Date(dateStr);
+            const dateFormatted = date.toLocaleDateString('ru-RU', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            document.getElementById('dayTasksTitle').textContent = `Задачи на ${dateFormatted}`;
+            
+            const content = document.getElementById('dayTasksContent');
+            
+            if (tasksForDay.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="width: 80px; height: 80px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="far fa-calendar-check" style="font-size: 32px; color: var(--text-secondary);"></i>
+                        </div>
+                        <h3 style="margin-bottom: 12px; color: var(--text-primary);">Нет задач</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">На этот день не запланировано задач</p>
+                        <button class="add-btn" onclick="createTaskForDate('${dateStr}')">
+                            <i class="fas fa-plus"></i>
+                            Создать задачу на эту дату
+                        </button>
+                    </div>
+                `;
+            } else {
+                let html = `
+                    <div style="margin-bottom: 20px;">
+                        <p style="color: var(--text-secondary);">На этот день запланировано ${tasksForDay.length} задач</p>
+                    </div>
+                    <div class="day-tasks-list">
+                `;
+                
+                tasksForDay.forEach(task => {
+                    const daysLeft = daysUntil(task.deadline);
+                    let deadlineText = '';
+                    if (daysLeft === 0) {
+                        deadlineText = '<span style="color: var(--danger); font-weight: 600;">Сегодня!</span>';
+                    } else if (daysLeft === 1) {
+                        deadlineText = '<span style="color: var(--warning); font-weight: 600;">Завтра</span>';
+                    } else {
+                        deadlineText = `Через ${daysLeft} дней`;
+                    }
+                    
+                    html += `
+                        <div class="day-task-item" onclick="editTask(${task.id}); closeModal('dayTasksModal')">
+                            <div class="day-task-header">
+                                <div class="day-task-title">${task.title}</div>
+                                <div class="day-task-priority ${task.priority}">
+                                    ${task.priority === 'high' ? 'Высокий' : task.priority === 'medium' ? 'Средний' : 'Низкий'}
+                                </div>
+                            </div>
+                            <div class="day-task-meta">
+                                <span class="day-task-subject">${task.subject}</span>
+                                <span>${task.effort} ч</span>
+                                <span class="day-task-deadline">
+                                    <i class="far fa-clock"></i> ${deadlineText}
+                                </span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">
+                                ${task.description || 'Без описания'}
+                            </div>
+                            <div class="day-task-actions">
+                                <button class="action-btn" onclick="event.stopPropagation(); completeTask(${task.id}); closeModal('dayTasksModal')" title="Выполнить">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="action-btn" onclick="event.stopPropagation(); editTask(${task.id}); closeModal('dayTasksModal')" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="event.stopPropagation(); deleteTask(${task.id}); closeModal('dayTasksModal')" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="add-btn" onclick="createTaskForDate('${dateStr}')">
+                            <i class="fas fa-plus"></i>
+                            Добавить еще задачу на эту дату
+                        </button>
+                    </div>
+                `;
+                
+                content.innerHTML = html;
+            }
+            
+            document.getElementById('dayTasksModal').style.display = 'flex';
+        }
+
+        function createTaskForDate(dateStr) {
+            closeModal('dayTasksModal');
+            openAddTaskModal();
+            setTimeout(() => {
+                document.getElementById('taskDeadline').value = dateStr;
+            }, 100);
+        }
+
+        function updateCalendarSummary() {
+            const today = new Date();
+            const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+            const upcomingTasks = allTasks.filter(task => {
+                if (!task.deadline || task.status === 'completed') return false;
+                const deadline = new Date(task.deadline);
+                return deadline >= today && deadline <= nextWeek;
+            });
+            
+            document.getElementById('calendar-summary').textContent = 
+                upcomingTasks.length > 0 
+                    ? `Ближайшие задачи: ${upcomingTasks.length} на этой неделе` 
+                    : 'Нет срочных задач на этой неделе';
+        }
+
+        function prevMonth() {
+            currentCalendarMonth--;
+            if (currentCalendarMonth < 0) {
+                currentCalendarMonth = 11;
+                currentCalendarYear--;
+            }
+            generateCalendar();
+        }
+
+        function nextMonth() {
+            currentCalendarMonth++;
+            if (currentCalendarMonth > 11) {
+                currentCalendarMonth = 0;
+                currentCalendarYear++;
+            }
+            generateCalendar();
+        }
+
+        function goToToday() {
+            const today = new Date();
+            currentCalendarMonth = today.getMonth();
+            currentCalendarYear = today.getFullYear();
+            generateCalendar();
+            showNotification('Переход к текущей дате', 'info');
+        }
+
+        // Отображение задач
+        function renderTasks(tasks) {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+                        <div style="width: 80px; height: 80px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-clipboard-list" style="font-size: 32px; color: var(--text-secondary);"></i>
+                        </div>
+                        <h3 style="margin-bottom: 12px; color: var(--text-primary);">Нет задач</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">Создайте свою первую задачу</p>
+                        <button class="add-btn" onclick="openAddTaskModal()">
+                            <i class="fas fa-plus"></i>
+                            Создать задачу
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            tasks.forEach(task => {
+                const taskCard = createTaskCard(task);
+                container.appendChild(taskCard);
+            });
+        }
+
+        function createTaskCard(task) {
+            const priorityText = {
+                'high': 'Высокий',
+                'medium': 'Средний',
+                'low': 'Низкий'
+            }[task.priority];
+            
+            const statusText = {
+                'todo': 'К выполнению',
+                'in_progress': 'В процессе',
+                'completed': 'Выполнено'
+            }[task.status];
+            
+            let daysToDeadline = null;
+            let deadlineClass = '';
+            let deadlineIcon = 'far fa-calendar';
+            
+            if (task.deadline) {
+                const deadline = new Date(task.deadline);
+                const today = new Date();
+                const diffTime = deadline - today;
+                daysToDeadline = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (daysToDeadline <= 1) {
+                    deadlineClass = 'deadline-soon';
+                    deadlineIcon = 'fas fa-exclamation-triangle';
+                } else if (daysToDeadline <= 3) {
+                    deadlineClass = 'deadline-normal';
+                    deadlineIcon = 'fas fa-clock';
+                } else {
+                    deadlineClass = 'deadline-far';
+                }
+            }
+            
+            let statusColor = 'var(--text-secondary)';
+            if (task.status === 'completed') {
+                statusColor = 'var(--success)';
+            } else if (task.status === 'in_progress') {
+                statusColor = 'var(--warning)';
+            }
+            
+            const taskCard = document.createElement('div');
+            taskCard.className = `task-card ${task.priority}`;
+            taskCard.innerHTML = `
+                <div class="task-header">
+                    <h3 class="task-title">${task.title}</h3>
+                    <div class="task-priority">${priorityText}</div>
+                </div>
+                <div class="task-meta">
+                    <span class="subject-badge">${task.subject}</span>
+                    <span class="effort-badge">
+                        <i class="fas fa-clock"></i>
+                        ${task.effort} ч
+                    </span>
+                </div>
+                <p class="task-description">${task.description}</p>
+                
+                <div class="task-footer">
+                    <div>
+                        <div class="deadline">
+                            <i class="${deadlineIcon}"></i>
+                            ${task.deadline ? `
+                            <span>${task.deadline} <span class="${deadlineClass}">(${daysToDeadline} дней)</span></span>
+                            ` : '<span>Без дедлайна</span>'}
+                        </div>
+                        <div style="font-size: 12px; margin-top: 4px; color: ${statusColor};">
+                            <i class="fas fa-circle" style="font-size: 8px;"></i> ${statusText}
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        ${task.status !== 'completed' ? `
+                        <button class="action-btn complete" title="Выполнить" onclick="completeTask(${task.id})">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        ` : ''}
+                        ${task.status !== 'in_progress' && task.status !== 'completed' ? `
+                        <button class="action-btn" title="Начать" onclick="startTask(${task.id})">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        ` : ''}
+                        <button class="action-btn" title="Редактировать" onclick="editTask(${task.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete" title="Удалить" onclick="deleteTask(${task.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return taskCard;
+        }
+
+        // Управление задачами
+        function openAddTaskModal() {
+            if (!currentUser) {
+                showNotification('Сначала войдите в систему', 'error');
+                return;
+            }
+            
+            editingTaskId = null;
+            document.getElementById('taskModalTitle').textContent = 'Новая задача';
+            document.getElementById('taskSubmitBtn').textContent = 'Добавить задачу';
+            document.getElementById('taskForm').reset();
+            
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 3);
+            document.getElementById('taskDeadline').value = nextWeek.toISOString().split('T')[0];
+            
+            document.getElementById('taskModal').style.display = 'flex';
+        }
+
+        function handleTaskSubmit(event) {
+            event.preventDefault();
+            
+            const taskData = {
+                title: document.getElementById('taskTitle').value,
+                subject: document.getElementById('taskSubject').value,
+                priority: document.getElementById('taskPriority').value,
+                effort: parseInt(document.getElementById('taskEffort').value) || 1,
+                deadline: document.getElementById('taskDeadline').value || null,
+                description: document.getElementById('taskDescription').value || 'Без описания',
+                status: 'todo',
+                createdAt: new Date().toISOString(),
+                completedAt: null
+            };
+            
+            if (editingTaskId) {
+                const taskIndex = allTasks.findIndex(t => t.id === editingTaskId);
+                if (taskIndex !== -1) {
+                    allTasks[taskIndex] = { ...allTasks[taskIndex], ...taskData };
+                    showNotification('Задача обновлена', 'success');
+                }
+            } else {
+                taskData.id = allTasks.length > 0 ? Math.max(...allTasks.map(t => t.id)) + 1 : 1;
+                allTasks.unshift(taskData);
+                showNotification('Задача создана', 'success');
+            }
+            
+            saveTasks();
+            renderTasks(allTasks);
+            updateKPI();
+            updateBadges();
+            generateCalendar();
+            updateCalendarSummary();
+            closeModal('taskModal');
+        }
+
+        function editTask(taskId) {
+            const task = allTasks.find(t => t.id === taskId);
+            if (task) {
+                editingTaskId = taskId;
+                document.getElementById('taskModalTitle').textContent = 'Редактировать задачу';
+                document.getElementById('taskSubmitBtn').textContent = 'Сохранить изменения';
+                
+                document.getElementById('taskTitle').value = task.title;
+                document.getElementById('taskSubject').value = task.subject;
+                document.getElementById('taskPriority').value = task.priority;
+                document.getElementById('taskEffort').value = task.effort;
+                document.getElementById('taskDeadline').value = task.deadline || '';
+                document.getElementById('taskDescription').value = task.description;
+                
+                document.getElementById('taskModal').style.display = 'flex';
+            }
+        }
+
+        function completeTask(taskId) {
+            const taskIndex = allTasks.findIndex(t => t.id === taskId);
+            if (taskIndex !== -1) {
+                allTasks[taskIndex].status = 'completed';
+                allTasks[taskIndex].completedAt = new Date().toISOString();
+                saveTasks();
+                renderTasks(allTasks);
+                updateKPI();
+                updateBadges();
+                showNotification('Задача выполнена!', 'success');
+            }
+        }
+
+        function startTask(taskId) {
+            const taskIndex = allTasks.findIndex(t => t.id === taskId);
+            if (taskIndex !== -1) {
+                allTasks[taskIndex].status = 'in_progress';
+                saveTasks();
+                renderTasks(allTasks);
+                updateKPI();
+                showNotification('Задача начата', 'info');
+            }
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Удалить эту задачу?')) {
+                const taskTitle = allTasks.find(t => t.id === taskId)?.title;
+                allTasks = allTasks.filter(t => t.id !== taskId);
+                saveTasks();
+                renderTasks(allTasks);
+                updateKPI();
+                updateBadges();
+                generateCalendar();
+                updateCalendarSummary();
+                showNotification('Задача удалена', 'error');
+            }
+        }
+
+        // Фильтрация
+        function showAllTasks() {
+            currentFilter = 'all';
+            updateFilterButtons('all');
+            renderTasks(allTasks);
+        }
+
+        function filterTasks(priority) {
+            currentFilter = priority;
+            updateFilterButtons(priority);
+            const filtered = allTasks.filter(task => task.priority === priority);
+            renderTasks(filtered);
+        }
+
+        function showCompletedTasks() {
+            currentFilter = 'completed';
+            updateFilterButtons('completed');
+            const filtered = allTasks.filter(task => task.status === 'completed');
+            renderTasks(filtered);
+        }
+
+        function updateFilterButtons(activeFilter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const buttonTextMap = {
+                'all': 'Все задачи',
+                'high': 'Срочные',
+                'medium': 'В работе',
+                'low': 'Запланировано',
+                'completed': 'Выполненные'
+            };
+            
+            const activeButton = Array.from(document.querySelectorAll('.filter-btn')).find(
+                btn => btn.textContent.includes(buttonTextMap[activeFilter])
+            );
+            
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        // Баджи
+        function updateBadges() {
+            document.getElementById('all-count').textContent = allTasks.length;
+            document.getElementById('high-count').textContent = allTasks.filter(t => t.priority === 'high').length;
+            document.getElementById('medium-count').textContent = allTasks.filter(t => t.priority === 'medium').length;
+            document.getElementById('low-count').textContent = allTasks.filter(t => t.priority === 'low').length;
+            document.getElementById('completed-count').textContent = allTasks.filter(t => t.status === 'completed').length;
+        }
+
+        // Уведомления
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const title = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            title.textContent = type === 'success' ? 'Успешно' : 
+                               type === 'error' ? 'Внимание' : 'Информация';
+            notificationMessage.textContent = message;
+            
+            notification.className = `notification ${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Вспомогательные функции
+        function daysUntil(dateStr) {
+            if (!dateStr) return 'нет срока';
+            const deadline = new Date(dateStr);
+            const today = new Date();
+            const diffTime = deadline - today;
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        // Запуск приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('studyflow_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                initApp();
+            } else {
+                document.getElementById('loginModal').style.display = 'flex';
+            }
+            
+            // Закрытие модалок по клику вне их
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Автообновление KPI каждые 5 минут
+            setInterval(() => {
+                if (currentUser) {
+                    updateKPI();
+                }
+            }, 5 * 60 * 1000);
+            
+            // Проверка дедлайнов каждый час
+            setInterval(() => {
+                if (currentUser) {
+                    checkDeadlines();
+                }
+            }, 60 * 60 * 1000);
+        });
+
+        function checkDeadlines() {
+            const now = new Date();
+            const urgentTasks = allTasks.filter(task => {
+                if (!task.deadline || task.status === 'completed') return false;
+                const deadline = new Date(task.deadline);
+                const daysToDeadline = Math.ceil((deadline - now) / (1000 * 60 * 60 * 24));
+                return daysToDeadline <= 1;
+            });
+            
+            if (urgentTasks.length > 0) {
+                showNotification(`Внимание: ${urgentTasks.length} задач с дедлайном на завтра!`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

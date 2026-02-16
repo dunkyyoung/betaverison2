@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1770637926034,
+    "userId": 1,
+    "title": "фыв",
+    "subject": "фыв",
+    "priority": "high",
+    "effort": 2,
+    "deadline": "2026-02-16",
+    "reminder": "3",
+    "description": "фвыф",
+    "status": "completed",
+    "createdAt": "2026-02-09T11:52:06.034Z",
+    "updatedAt": "2026-02-09T11:56:42.251Z",
+    "completedAt": "2026-02-09T11:56:42.249Z"
+  },
+  {
+    "id": 1770638024483,
+    "userId": 1,
+    "title": "фывафывыффыяув",
+    "subject": "фыв",
+    "priority": "medium",
+    "effort": 4,
+    "deadline": "2026-02-19",
+    "reminder": "7",
+    "description": "12313",
+    "status": "completed",
+    "createdAt": "2026-02-09T11:53:44.483Z",
+    "updatedAt": "2026-02-09T11:56:33.486Z",
+    "completedAt": "2026-02-09T11:56:33.483Z"
+  },
+  {
+    "id": 1770638079760,
+    "userId": 1,
+    "title": "сделать дз по матекматике ",
+    "subject": "математика ",
+    "priority": "high",
+    "effort": 3,
+    "deadline": "2026-02-16",
+    "reminder": "3",
+    "description": "1231",
+    "status": "completed",
+    "createdAt": "2026-02-09T11:54:39.760Z",
+    "updatedAt": "2026-02-09T11:56:40.981Z",
+    "completedAt": "2026-02-09T11:56:40.979Z"
+  },
+  {
+    "id": 1770638218433,
+    "userId": 1,
+    "title": "ё12ё",
+    "subject": "ё12",
+    "priority": "low",
+    "effort": 2,
+    "deadline": "2026-02-27",
+    "reminder": "3",
+    "description": "Описание не указано",
+    "status": "todo",
+    "createdAt": "2026-02-09T11:56:58.433Z",
+    "updatedAt": "2026-02-09T11:56:58.433Z"
+  }
+]
